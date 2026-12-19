@@ -1,0 +1,162 @@
+{
+  "name": "uk-weekly-earnings",
+  "title": "UK Average Weekly Earnings since 2000, in Cash and Real Terms",
+  "description": "After the 2008 financial crisis, real pay in Britain took twelve years to get back to its peak; in October 2026 average weekly pay was £762 in cash, or £529 in 2015 prices. UK average weekly earnings for the whole economy, total and regular pay, in cash and adjusted for inflation, monthly since 2000, from the Office for National Statistics. Updated monthly.",
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "title": "Open Government Licence v3.0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Office for National Statistics, Average weekly earnings (dataset EMP): series KAB9, KAI7, A3WX, A2FC",
+      "path": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/averageweeklyearnings"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "weekly-earnings",
+      "path": "data/weekly-earnings.csv",
+      "title": "UK average weekly earnings, whole economy, seasonally adjusted",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "string",
+            "description": "Month, YYYY-MM."
+          },
+          {
+            "name": "total_pay",
+            "type": "integer",
+            "description": "Average weekly total pay per employee (including bonuses, excluding arrears), pounds, seasonally adjusted (ONS series KAB9)."
+          },
+          {
+            "name": "regular_pay",
+            "type": "integer",
+            "description": "Average weekly regular pay (excluding bonuses and arrears), pounds, seasonally adjusted (KAI7)."
+          },
+          {
+            "name": "real_total_pay",
+            "type": "integer",
+            "description": "Total pay in real terms, pounds at 2015 prices, adjusted by ONS with the consumer prices index including owner occupiers' housing costs (CPIH) (A3WX)."
+          },
+          {
+            "name": "real_regular_pay",
+            "type": "integer",
+            "description": "Regular pay in real terms, pounds at 2015 prices (A2FC)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "pay",
+      "title": "Real UK pay took twelve years to get back to its 2008 peak",
+      "description": "UK average weekly total pay, whole economy, in cash and in real terms (2015 prices), pounds, seasonally adjusted, monthly since 2000 (ONS).",
+      "resources": [
+        "weekly-earnings"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toDate(datum.month + '-01')",
+            "as": "m"
+          },
+          {
+            "fold": [
+              "total_pay",
+              "real_total_pay"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "filter": "datum.v != null && datum.v !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.v)",
+            "as": "pay"
+          },
+          {
+            "calculate": "datum.k == 'total_pay' ? 'In cash' : 'In real terms (2015 prices)'",
+            "as": "Measure"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "m",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 12
+            }
+          },
+          "y": {
+            "field": "pay",
+            "type": "quantitative",
+            "scale": {
+              "domainMin": 0
+            },
+            "axis": {
+              "title": "Average weekly pay (£)"
+            }
+          },
+          "color": {
+            "field": "Measure",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "In cash",
+                "In real terms (2015 prices)"
+              ],
+              "range": [
+                "#6b7280",
+                "#111827"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "month",
+              "title": "Month"
+            },
+            {
+              "field": "Measure"
+            },
+            {
+              "field": "pay",
+              "type": "quantitative",
+              "format": ",.0f",
+              "title": "£ a week"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
