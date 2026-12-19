@@ -1,7 +1,7 @@
 {
   "name": "uk-weekly-earnings",
   "title": "UK Average Weekly Earnings since 2000, in Cash and Real Terms",
-  "description": "After the 2008 financial crisis, real pay in Britain took twelve years to get back to its peak; in October 2026 average weekly pay was £762 in cash, or £529 in 2015 prices. UK average weekly earnings for the whole economy, total and regular pay, in cash and adjusted for inflation, monthly since 2000, from the Office for National Statistics. Updated monthly.",
+  "description": "After the 2008 financial crisis, real pay in Britain took more than a decade to recover: it passed its March 2008 peak in late 2020 but stayed above it only from 2024. In October 2026 average weekly pay was £762 in cash, or £529 in 2015 prices. UK average weekly earnings for the whole economy, total and regular pay, in cash and adjusted for inflation, monthly since 2000, from the Office for National Statistics. Updated monthly.",
   "licenses": [
     {
       "name": "OGL-UK-3.0",
@@ -51,7 +51,7 @@
           {
             "name": "real_total_pay",
             "type": "integer",
-            "description": "Total pay in real terms, pounds at 2015 prices, adjusted by ONS with the consumer prices index including owner occupiers' housing costs (CPIH) (A3WX)."
+            "description": "Total pay in real terms, pounds at 2015 prices, adjusted by ONS for consumer price inflation (A3WX)."
           },
           {
             "name": "real_regular_pay",
@@ -65,7 +65,7 @@
   "views": [
     {
       "name": "pay",
-      "title": "Real UK pay took twelve years to get back to its 2008 peak",
+      "title": "Real UK pay took until 2024 to stay above its 2008 peak",
       "description": "UK average weekly total pay, whole economy, in cash and in real terms (2015 prices), pounds, seasonally adjusted, monthly since 2000 (ONS).",
       "resources": [
         "weekly-earnings"
